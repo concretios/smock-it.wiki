@@ -283,7 +283,7 @@ This page will help you understand how to effectively use Smock-It to generate t
 
 
 
-### Steps to Execute
+##### Input Questionnaires values
 
 
 
@@ -383,7 +383,7 @@ This page will help you understand how to effectively use Smock-It to generate t
 
 
 
-###### Generated Template JSON
+##### Generated Template JSON
 
 
 
@@ -643,7 +643,7 @@ This page will help you understand how to effectively use Smock-It to generate t
 
 
 
-###  Template Generated
+##### Generated Template JSON
 
 
 
