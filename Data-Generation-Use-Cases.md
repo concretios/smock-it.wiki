@@ -2,7 +2,11 @@
 This page will help you understand how to effectively use Smock-It to generate test data for Salesforce with flexible configurations.
 
 
+
+
 🎯 With the use cases below, you'll learn how to:
+
+
 
 
 ✅ Configure data template to generate test data for Salesforce.    
@@ -14,6 +18,8 @@ This page will help you understand how to effectively use Smock-It to generate t
 ✅ Generate data for `static dependent picklist values` using the fieldsToConsider property.
 
 
+
+
 ### Note
 1. This page uses shorthand versions of the actual questionnaires to keep it concise. For detailed information on data template, please refer to the "Init Questionnaire" page.
 2. Once the template is configured as per requirements, use the data generat command with the template name and alias/username `sf data generate -t templateName -a alias/username`
@@ -21,7 +27,11 @@ This page will help you understand how to effectively use Smock-It to generate t
 4. For a clearer understanding of **How template JSON is generated from Questionnaires**, follow Use Cases in order, starting from Use Case 1.
 
 
+
+
 ### Initial step
+
+
 
 
 1. Run the following command in your terminal:
@@ -30,13 +40,21 @@ This page will help you understand how to effectively use Smock-It to generate t
    ```
 
 
+
+
 ### Use Case 1: Generate 10 `Account` records in csv and json format.
 
 
-#### Steps to Execute
+
+
+##### Input Questionnaires values
+
+
 
 
 2. Answer the interactive questionnaire as shown below:
+
+
 
 
 | Questionnaire                                  | Input                            |
@@ -52,7 +70,13 @@ This page will help you understand how to effectively use Smock-It to generate t
 
 
 
+
+
+
+
 ##### Generated Template JSON
+
+
 
 
 ```json
@@ -70,10 +94,16 @@ This page will help you understand how to effectively use Smock-It to generate t
 ### Use Case 2: Insert 10 `Account` records directly into connected salesforce org.
 
 
-#### Steps to Execute
+
+
+##### Input Questionnaires values
+
+
 
 
 2. Answer the interactive questionnaire as shown below:
+
+
 
 
 | Questionnaire                                         | Input                            |
@@ -89,7 +119,13 @@ This page will help you understand how to effectively use Smock-It to generate t
 
 
 
-#### Generated Template JSON
+
+
+
+
+##### Generated Template JSON
+
+
 
 
 ```json
@@ -110,13 +146,25 @@ This page will help you understand how to effectively use Smock-It to generate t
 
 
 
+
+
+
+
+
+
 ### Use Case 3: Generate 10 `Account` and `Contact` records using single template.
 
 
-#### Steps to Execute
+
+
+##### Input Questionnaires values
+
+
 
 
 2. Answer the prompts in the questionnaire as follows:
+
+
 
 
 | Questionnaire                                                                                 | Input                            |
@@ -130,7 +178,11 @@ This page will help you understand how to effectively use Smock-It to generate t
 | Validate added sObjects and fields from your org? (Y/n)                                     | `n`                              |
 
 
-#### Generated Template JSON
+
+
+##### Generated Template JSON
+
+
 
 
 ```json
@@ -150,16 +202,26 @@ This page will help you understand how to effectively use Smock-It to generate t
 ```
 
 
+
+
 > Important ⚠️ If Contact has a parent relationship with Account and the account exists in the org, it will be automatically mapped to the Contact. If no matching account is found, a new Account will be created and mapped to the Contact.  
+
+
 
 
 ### Use Case 4: Generate & Insert 10 `Account` and 20 `Contact` records using single template.
 
 
-#### Steps to Execute
+
+
+##### Input Questionnaires values
+
+
 
 
 2. Answer the prompts in the questionnaire as follows:
+
+
 
 
 | Questionnaire                                                                                 | Input                            |
@@ -187,7 +249,13 @@ This page will help you understand how to effectively use Smock-It to generate t
 
 
 
-#### Generated Template JSON
+
+
+
+
+##### Generated Template JSON
+
+
 
 
 ```json
@@ -213,10 +281,16 @@ This page will help you understand how to effectively use Smock-It to generate t
 ### Use Case 5: Generate 10 Account records with `phone, email, fax, and city` fields only.
 
 
+
+
 ### Steps to Execute
 
 
+
+
 2. Provide the following input when prompted:
+
+
 
 
 | Questionnaire                                                                                 | Input                            |
@@ -238,7 +312,13 @@ This page will help you understand how to effectively use Smock-It to generate t
 
 
 
-#### Generated Template JSON
+
+
+
+
+##### Generated Template JSON
+
+
 
 
 ```json
@@ -264,12 +344,20 @@ This page will help you understand how to effectively use Smock-It to generate t
 ### Use Case 6: Generate 10 Account records, assigning `names` from `Lorem Ltd` and `Concret.io`, and fill all remaining fields with randomly generated values.
 
 
-#### Steps to Execute
+
+
+##### Input Questionnaires values
+
+
+
+
 
 
 
 
 2. Provide the following input when prompted:
+
+
 
 
 | Questionnaire                                                                                 | Input                              |
@@ -291,7 +379,13 @@ This page will help you understand how to effectively use Smock-It to generate t
 
 
 
-##### Generated Template JSON
+
+
+
+
+###### Generated Template JSON
+
+
 
 
 ```json
@@ -314,7 +408,15 @@ This page will help you understand how to effectively use Smock-It to generate t
 ### Use Case 7: Generate 10 Account records with the `Name` set to `Concret.io` and the `Phone` number set to `9999999999`. Populate all other remaining fields with random data.
 
 
-#### Steps to Execute
+
+
+##### Input Questionnaires values
+
+
+
+
+
+
 
 
 
@@ -322,6 +424,8 @@ This page will help you understand how to effectively use Smock-It to generate t
 
 
 2. Provide the following input when prompted:
+
+
 
 
 | Questionnaire                                                                                 | Input                              |
@@ -343,7 +447,13 @@ This page will help you understand how to effectively use Smock-It to generate t
 
 
 
-#### Generated Template JSON
+
+
+
+
+##### Generated Template JSON
+
+
 
 
 ```json
@@ -367,13 +477,21 @@ This page will help you understand how to effectively use Smock-It to generate t
 ```
 
 
+
+
 ### Use Case 8: Generate 10 Account records by excluding the `Phone` field from data generation, while populating all other fields with random values.
 
 
-#### Steps to Execute
+
+
+##### Input Questionnaires values
+
+
 
 
 2. Provide the following input when prompted:
+
+
 
 
 | Questionnaire                                                                                 | Input                                |
@@ -394,7 +512,13 @@ This page will help you understand how to effectively use Smock-It to generate t
 
 
 
-#### Generated Template JSON
+
+
+
+
+##### Generated Template JSON
+
+
 
 
 ```json
@@ -415,13 +539,21 @@ This page will help you understand how to effectively use Smock-It to generate t
 ```
 
 
+
+
 ### Use Case 9: Generate 10 Account records with random data, exclude `Industry` field, and set `Phone` to `123-456-7890', '987-654-3210', or '555-555-5555`.
 
 
-#### Steps to Execute
+
+
+##### Input Questionnaires values
+
+
 
 
 2. Provide the following input when prompted:
+
+
 
 
 | Questionnaire                                                                                 | Input                                |
@@ -440,8 +572,12 @@ This page will help you understand how to effectively use Smock-It to generate t
 | Validate added sObjects and fields from your org? (Y/n)                                        | `n`                                  |
 
 
+
+
      
-#### Generated Template JSON
+##### Generated Template JSON
+
+
 
 
 ```
@@ -465,7 +601,13 @@ This page will help you understand how to effectively use Smock-It to generate t
 ### Use Case 10: Generate 10 Contact records with 'Account ID' as a mandatory field, and auto-populate all other fields.
 
 
-#### Steps to Execute
+
+
+##### Input Questionnaires values
+
+
+
+
 
 
 
@@ -493,7 +635,17 @@ This page will help you understand how to effectively use Smock-It to generate t
 
 
 
+
+
+
+
+
+
+
+
 ###  Template Generated
+
+
 
 
 ```json
@@ -514,7 +666,13 @@ This page will help you understand how to effectively use Smock-It to generate t
 ```
 
 
+
+
 > Important ⚠️ Smock-It will automatically find and link the parent record from the org if it exists. If no parent is found, it will create a new parent record (up to 2 levels) and link it to the 5 new Contacts. Note: To map up to 2 levels, the Grandparent field must be a required field.
+
+
+
+
 
 
 
@@ -522,12 +680,20 @@ This page will help you understand how to effectively use Smock-It to generate t
 ### Use Case 11: Generate 10 Contact records without last name.
 
 
-#### Steps to Execute
+
+
+##### Input Questionnaires values
+
+
+
+
 
 
 
 
 2. Provide the following input when prompted:
+
+
 
 
 | Questionnaire                                                                                 | Input                                |
@@ -548,7 +714,13 @@ This page will help you understand how to effectively use Smock-It to generate t
 
 
 
-#### Generated Template JSON
+
+
+
+
+##### Generated Template JSON
+
+
 
 
 ```json
@@ -568,16 +740,26 @@ This page will help you understand how to effectively use Smock-It to generate t
 ```
 
 
+
+
 > Important ⚠️: If any required fields are missing or excluded, Smock-It will automatically generate them to ensure smooth data creation. If required fields are provided, they will be used as-is.**
+
+
 
 
 ### Use Case 12 : Generate 5 Contact records with static values for the dependent picklist fields Country,State and City using the provided inputs.
 
 
-#### Steps to Execute
+
+
+##### Input Questionnaires values
+
+
 
 
 2. Provide the following input when prompted:
+
+
 
 
 | Questionnaire                                                                                 | Input                                |
@@ -598,11 +780,19 @@ This page will help you understand how to effectively use Smock-It to generate t
 
 
 
-#### Generated Template JSON
+
+
+
+
+##### Generated Template JSON
+
+
 
 
 ```json
 {
+
+
 
 
   "namespaceToExclude": [],
@@ -636,34 +826,62 @@ This page will help you understand how to effectively use Smock-It to generate t
 
 
 
+
+
+
+
 ### Use Case 13: Generate 1 lead, 10 Account, 15 Contact & 5 Opportunity with the below info using single template:
+
+
 
 
 #### lead
 
 
+
+
 Generate 1 lead record with static dependent picklist values for fields Country: 'India', state: 'Rajasthan', city: 'Jaipur'.
+
+
 
 
 #### Account
 
 
+
+
 Generate 10 Account records with random data, using one of these Account Names: 'Concretio', 'ABC Corporation', or 'Ursa Major' and exclude 'Fax' field.
+
+
 
 
 #### Contact
 
 
+
+
 Generate 15 Contact records, automatically linking to an existing Account from the org. Only generate data for the following fields: LastName (choose from 'John', 'Sam', or 'Mark'), Fax, Email, City, AccountId and Phone.
+
+
 
 
 #### Opportunity
 
 
+
+
 Generate 5 Opportunity records with data populated for all fields.
 
 
-#### Steps to Execute
+
+
+##### Input Questionnaires values
+
+
+
+
+
+
 
 
 
@@ -671,6 +889,8 @@ Generate 5 Opportunity records with data populated for all fields.
 
 
 2. Provide the following input when prompted:
+
+
 
 
 | Questionnaire                                                                                 | Input                                |
@@ -710,13 +930,21 @@ Generate 5 Opportunity records with data populated for all fields.
 
 
 
-#### Generated Template JSON
+
+
+
+
+##### Generated Template JSON
+
+
 
 
 ```json
 {
   "namespaceToExclude": [],
   "outputFormat": ["di", "json", "csv"],
+
+
 
 
   "count": 10,
@@ -774,14 +1002,22 @@ Generate 5 Opportunity records with data populated for all fields.
 ```
 
 
+
+
 ### Use Case 14 : Upload same data to multiple salesforce orgs.
+
+
 
 
 ### Steps to Execute
 
 
+
+
 1. Configure a template with csv or json format using `sf template init`
 2. Execute `sf data upload -u fileName -s sObjectName - a orgAliasOrUserName`
+
+
 
 
 > Important ⚠️  
@@ -789,6 +1025,12 @@ Generate 5 Opportunity records with data populated for all fields.
 >2. Additional non-required fields present in the target org are ignored during processing.
 >3. Omission of required fields in the JSON or CSV will lead to insertion failure.
 >4. Data must be generated using the template command in CSV or JSON format and placed in the data_gen/output directory.
+
+
+
+
+
+
 
 
 
