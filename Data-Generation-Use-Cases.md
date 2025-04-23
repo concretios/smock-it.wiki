@@ -34,10 +34,9 @@ This page will help you understand how to effectively use Smock-It data template
    ```
 
 
-### Use Case 1: Generate 10 `Account` records in csv and json format.
+### Use Cases
 
-
-
+#### 1️⃣ Generate 10 `Account` records in csv and json format.
 
 2. Answer the interactive questionnaire as shown below:
 
@@ -70,7 +69,7 @@ This page will help you understand how to effectively use Smock-It data template
   ]
 }
 ```
-### Use Case 2: Insert 10 `Account` records directly into connected salesforce org.
+#### 2️⃣ Insert 10 `Account` records directly into connected salesforce org.
 
 
 2. Answer the interactive questionnaire as shown below:
@@ -110,7 +109,7 @@ This page will help you understand how to effectively use Smock-It data template
 
 
 
-### Use Case 3: Generate 10 `Account` and `Contact` records using single data template.
+#### 3️⃣ Generate 10 `Account` and `Contact` records using single data template.
 
 
 2. Answer the interactive questionnaire as shown below:
@@ -145,13 +144,10 @@ This page will help you understand how to effectively use Smock-It data template
   ]
 }
 ```
-
-
 > Important ⚠️ If Contact has a parent relationship with Account and the account exists in the org, it will be automatically mapped to the Contact. If no matching account is found, a new Account will be created and mapped to the Contact.  
 
 
-### Use Case 4: Generate & Insert 10 `Account` and 20 `Contact` records using single data template.
-
+#### 4️⃣ Generate & Insert 10 `Account` and 20 `Contact` records using single data template.
 
 2. Answer the interactive questionnaire as shown below:
 
@@ -178,11 +174,7 @@ This page will help you understand how to effectively use Smock-It data template
 | Override global settings for another object? (Y/n)                                        | `n`                              |
 | Validate added sObjects and fields from your org?                                      | `n`                              |
 
-
-
-
 **Output: Generated Template JSON**
-
 
 ```json
 {
@@ -205,7 +197,7 @@ This page will help you understand how to effectively use Smock-It data template
   ]
 }
 ```
-### Use Case 5: Generate 10 Account records with `phone, email, fax, and city` fields only.
+#### 5️⃣ Generate 10 Account records with `phone, email, fax, and city` fields only.
 
 
 2. Answer the interactive questionnaire as shown below:
@@ -253,8 +245,7 @@ This page will help you understand how to effectively use Smock-It data template
   ]
 }
 ```
-### Use Case 6: Generate 10 Account records, assigning `names` from `Lorem Ltd` and `Concret.io`, and fill all remaining fields with randomly generated values.
-
+#### 6️⃣ Generate 10 Account records, assigning `names` from `Lorem Ltd` and `Concret.io`, and fill all remaining fields with randomly generated values.
 
 2. Answer the interactive questionnaire as shown below:
 
@@ -298,7 +289,7 @@ This page will help you understand how to effectively use Smock-It data template
   ]  
 }
 ```
-### Use Case 7: Generate 10 Account records with the `Name` set to `Concret.io` and the `Phone` number set to `9999999999` and Populate remaining fields with random data.
+#### 7️⃣ Generate 10 Account records with the `Name` set to `Concret.io` and the `Phone` number set to `9999999999` and Populate remaining fields with random data.
 
 
 2. Answer the interactive questionnaire as shown below:
@@ -346,7 +337,7 @@ This page will help you understand how to effectively use Smock-It data template
 ```
 
 
-### Use Case 8: Generate 10 Account records by excluding the `Phone` field from data generation, while populating all other fields with random values.
+#### 8️⃣ Generate 10 Account records by excluding the `Phone` field from data generation, while populating all other fields with random values.
 
 
 2. Answer the interactive questionnaire as shown below:
@@ -390,7 +381,7 @@ This page will help you understand how to effectively use Smock-It data template
 ```
 
 
-### Use Case 9: Generate 10 Account records with random data, exclude `Industry` field, and set `Phone` to `123-456-7890, 987-654-3210, or 555-555-5555`.
+#### 9️⃣ Generate 10 Account records with random data, exclude `Industry` field, and set `Phone` to `123-456-7890, 987-654-3210, or 555-555-5555`.
 
 
 2. Answer the interactive questionnaire as shown below:
@@ -434,7 +425,7 @@ This page will help you understand how to effectively use Smock-It data template
   ]
 }
 ```
-### Use Case 10: Generate 10 Contact records with `Account ID` as a mandatory field, and auto-populate all other fields.
+#### 🔟 Generate 10 Contact records with `Account ID` as a mandatory field, and auto-populate all other fields.
 
 
 2. Answer the interactive questionnaire as shown below:
@@ -482,7 +473,7 @@ This page will help you understand how to effectively use Smock-It data template
 
 
 
-### Use Case 11: Generate 10 Contact records without last name.
+#### 1️⃣1️⃣ Generate 10 Contact records without last name.
 
 
 2. Answer the interactive questionnaire as shown below:
@@ -529,7 +520,7 @@ This page will help you understand how to effectively use Smock-It data template
 > Important ⚠️: If any required fields are missing or excluded, Smock-It will automatically generate them to ensure smooth data creation. If required fields are provided, they will be used as-is.**
 
 
-### Use Case 12 : Generate 5 Contact records with static values for the dependent picklist fields `Country, State and City` using the provided inputs.
+#### 1️⃣2️⃣ Generate 5 Contact records with static values for the dependent picklist fields `Country, State and City` using the provided inputs.
 
 
 2. Answer the interactive questionnaire as shown below:
@@ -589,7 +580,7 @@ This page will help you understand how to effectively use Smock-It data template
 
 
 
-### Use Case 13: Generate 1 lead, 10 Account, 15 Contact & 5 Opportunity with the below info using single template:
+#### 1️⃣3️⃣ Generate 1 lead, 10 Account, 15 Contact & 5 Opportunity with the below info using single template:
 
 
 **Lead**
@@ -722,7 +713,7 @@ Generate 5 Opportunity records with data populated for all fields.
 ```
 
 
-### Use Case 14 : Upload same data to multiple salesforce orgs.
+#### 1️⃣4️⃣ Upload same data to multiple salesforce orgs.
 
 
 **Steps to Execute**
