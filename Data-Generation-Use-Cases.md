@@ -1,4 +1,4 @@
-### 🚀 Smock-It Use Case Guide
+**🚀 Smock-It Use Case Guide**
 Welcome to the Data Generate Use Case Guide 👋
 This page will help you understand how to effectively use Smock-It data template to generate test data for Salesforce with flexible configurations.
 
@@ -725,7 +725,7 @@ Generate 5 Opportunity records with data populated for all fields.
 ### Use Case 14 : Upload same data to multiple salesforce orgs.
 
 
-### Steps to Execute
+**Steps to Execute**
 
 
 1. Configure a template with csv or json format using `sf template init`
