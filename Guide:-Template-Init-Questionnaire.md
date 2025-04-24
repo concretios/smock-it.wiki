@@ -68,7 +68,7 @@ Provide comma-separated Salesforce object API names (e.g., `Account, Contact`) t
 Customize settings per SObject instead of relying on global settings for more flexible and object-specific data generation.          
 
 
-To customize the object level settings, reply with `Y`, and refer to [Object Customization Questionnaire](https://github.com/concretios/smock-it/wiki/_new#object-customization-questionnaire) section below.
+To customize the object level settings, reply with `Y`, and refer to [Object Customization Questionnaire](https://github.com/concretios/smock-it/wiki/Guide:-Template-Init-Questionnaire#object-customization-questionnaire) section below.
 
 
 > Note: As a result, the list of provided SObjects will be returned.
