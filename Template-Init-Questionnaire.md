@@ -1,10 +1,6 @@
-**Init Command Guide**
-
-
 This interactive setup page helps you build powerful, reusable data templates for generating Salesforce records quickly and accurately.
 
-
-**What Does init Do?** When you run smock-it's `sf template init`, it walks you through a few smart questions to configure your data template. This makes it easier to:
+This page makes it easier to:
  
 ✅ Define what kind of data you need  
 ✅ Set your output format (CSV, JSON, or DI(Direct Insertion into Salesforce))  
