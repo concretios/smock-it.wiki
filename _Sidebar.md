@@ -19,7 +19,7 @@
   #### 2. [Upload](https://github.com/concretios/smock-it/wiki/Data-Upload-Command)
 </details>
 
-## [Usecases](https://github.com/concretios/smock-it/wiki/Data-Generation-Use-Cases)
+## [Usecases](https://github.com/concretios/smock-it/wiki/Common-Template-Use-Cases)
 
 ## [Init Questionnaire Guide](https://github.com/concretios/smock-it/wiki/Guide:-Template-Init-Questionnaire)
 
