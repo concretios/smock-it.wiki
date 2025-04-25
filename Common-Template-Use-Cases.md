@@ -16,12 +16,17 @@ This page will help you understand how to effectively use Smock-It data template
 ✅ Upload same data to multiple Salesforce orgs.
 
 
+***
+
 ### Important
 1. This page uses shorthand versions of the actual questionnaires to keep it concise. For detailed information on data template, please refer to the "Init Questionnaire" page.
 2. Once the data template is configured as per requirements, use the data generate command with the template name and alias/username `sf data generate -t templateName -a alias/username`
 3. If validation is skipped on template creation, Smock-It automatically performs it during data generation.
 4. For a clearer understanding of **How data template JSON is generated from Questionnaires**, follow Use Cases in order, starting from Use Case 1.
 5. A `-` in the questionnaire response signifies that the input for specific question is being intentionally skipped.
+
+
+***
 
 
 ### Initial step
@@ -35,6 +40,9 @@ This page will help you understand how to effectively use Smock-It data template
 
 
 ### Use Cases
+
+
+***
 
 #### 1️⃣ Generate 10 `Account` records in csv and json format.
 
@@ -69,6 +77,9 @@ This page will help you understand how to effectively use Smock-It data template
   ]
 }
 ```
+
+***
+
 #### 2️⃣ Insert 10 `Account` records directly into connected salesforce org.
 
 
@@ -106,8 +117,7 @@ This page will help you understand how to effectively use Smock-It data template
 
 
 
-
-
+***
 
 #### 3️⃣ Generate 10 `Account` and `Contact` records using single data template.
 
@@ -146,6 +156,8 @@ This page will help you understand how to effectively use Smock-It data template
 ```
 > Important ⚠️ If Contact has a parent relationship with Account and the account exists in the org, it will be automatically mapped to the Contact. If no matching account is found, a new Account will be created and mapped to the Contact.  
 
+
+***
 
 #### 4️⃣ Generate & Insert 10 `Account` and 20 `Contact` records using single data template.
 
@@ -197,6 +209,9 @@ This page will help you understand how to effectively use Smock-It data template
   ]
 }
 ```
+
+***
+
 #### 5️⃣ Generate 10 Account records with `phone, email, fax, and city` fields only.
 
 
@@ -245,6 +260,9 @@ This page will help you understand how to effectively use Smock-It data template
   ]
 }
 ```
+
+***
+
 #### 6️⃣ Generate 10 Account records, assigning `names` from `Lorem Ltd` and `Concret.io`, and fill all remaining fields with randomly generated values.
 
 2. Answer the interactive questionnaire as shown below:
@@ -289,6 +307,9 @@ This page will help you understand how to effectively use Smock-It data template
   ]  
 }
 ```
+
+***
+
 #### 7️⃣ Generate 10 Account records with the `Name` set to `Concret.io` and the `Phone` number set to `9999999999` and Populate remaining fields with random data.
 
 
@@ -337,6 +358,8 @@ This page will help you understand how to effectively use Smock-It data template
 ```
 
 
+***
+
 #### 8️⃣ Generate 10 Account records by excluding the `Phone` field from data generation, while populating all other fields with random values.
 
 
@@ -380,6 +403,8 @@ This page will help you understand how to effectively use Smock-It data template
 }
 ```
 
+
+***
 
 #### 9️⃣ Generate 10 Account records with random data, exclude `Industry` field, and set `Phone` to `123-456-7890, 987-654-3210, or 555-555-5555`.
 
@@ -425,6 +450,9 @@ This page will help you understand how to effectively use Smock-It data template
   ]
 }
 ```
+
+***
+
 #### 🔟 Generate 10 Contact records with `Account ID` as a mandatory field, and auto-populate all other fields.
 
 
@@ -470,6 +498,8 @@ This page will help you understand how to effectively use Smock-It data template
 
 > Important ⚠️ Smock-It will automatically find and link the parent record from the org if it exists. If no parent is found, it will create a new parent record (up to 2 levels) and link it to the 5 new Contacts. Note: To map up to 2 levels, the Grandparent field must be a required field.
 
+
+***
 
 
 
@@ -518,6 +548,9 @@ This page will help you understand how to effectively use Smock-It data template
 
 
 > Important ⚠️: If any required fields are missing or excluded, Smock-It will automatically generate them to ensure smooth data creation. If required fields are provided, they will be used as-is.**
+
+
+***
 
 
 #### 1️⃣2️⃣ Generate 5 Contact records with static values for the dependent picklist fields `Country, State and City` using the provided inputs.
@@ -577,6 +610,8 @@ This page will help you understand how to effectively use Smock-It data template
 > 2. Ensure all dependent fields are listed in the correct hierarchical order.
 > 3. Each dependent picklist field must have only one value in its value array.
 
+
+***
 
 
 
@@ -711,6 +746,8 @@ Generate 5 Opportunity records with data populated for all fields.
   ]
 }
 ```
+
+***
 
 
 #### 1️⃣4️⃣ Upload same data to multiple salesforce orgs.
