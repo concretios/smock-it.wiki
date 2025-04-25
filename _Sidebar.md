@@ -22,3 +22,5 @@
 ## [Usecases](https://github.com/concretios/smock-it/wiki/Data-Generation-Use-Cases)
 
 ## [Init Questionnaire Guide](https://github.com/concretios/smock-it/wiki/Guide:-Template-Init-Questionnaire)
+
+## [GitHub Action Guide](https://github.com/concretios/smock-it/wiki/Smock%E2%80%90It-GitHub-Action)
