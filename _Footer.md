@@ -1,0 +1,1 @@
+Rights reserved Concret.io@ 2025 
