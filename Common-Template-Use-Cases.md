@@ -12,7 +12,7 @@ This page will help you understand how to effectively use Smock-It data template
 ✅ Set the number of records, use predefined field values.                        
 ✅ Define output formats like CSV, JSON, or direct insert (DI) into Salesforce.  
 ✅ Auto-fill reference fields and maintain parent-child relationships (e.g., Account → Contact) upto 2-level  
-✅ Generate data for `static dependent picklist values` using the fieldsToConsider property.
+✅ Generate data for `static dependent picklist values` using the fieldsToConsider property.                 
 ✅ Upload same data to multiple Salesforce orgs.
 
 
