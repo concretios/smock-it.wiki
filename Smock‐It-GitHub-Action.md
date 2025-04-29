@@ -30,8 +30,7 @@ Smock-it’s GitHub Action addresses below pain points by **automating test data
 
   - **JWT_TOKEN** - Salesforce Private Key.
   - **CLIENT_ID** - Salesforce Connected App Client ID
-  - ****
 
 ### Steps For Existing GitHub Action
 
-#### 1. 
+### More content will be deployed soon! Stay tuned.
