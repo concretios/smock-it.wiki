@@ -40,7 +40,8 @@ After updating, it saves the template and logs a success message with the file l
 
 ## Example :
 
-In this example, using the `lead_creation.json` template, we update the `count` value to 20, add `"email"` to the list of fields to exclude, include `lastName: ["sanyam"]` in the fields to consider, and update the value of pick left field.
+In this example, using the `lead_creation.json` template, we update the `count` value to 20, add `"email"` to the list of fields to exclude, include `lastName: ["sanyam"]` in the fields to consider, and update the value of pick left field.  
+
 **Before Executing the `upsert` command** - lead_creation.json
 ```json
 {
@@ -73,9 +74,7 @@ In this example, using the `lead_creation.json` template, we update the `count` 
 sf template upsert -t lead_creation.json -f json -s lead -c 20 -e email -i "lastName: [sanyam]" -p
 ```
 
-After run this command the template will be update
-
-**After executing the upsert command:** - lead_creation.json**
+**After executing the upsert command:** - lead_creation.json will get updated as shown below.
 
 ```Json
 {
