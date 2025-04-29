@@ -26,7 +26,7 @@ sf template remove -t <templateFileName> [-s <sObject>] [-c <recordCount>] [-x <
 
 
 ## Flag Supported
-| Flag         | Short | Required | Description                                                                                 |
+| Flag         | Shorthand | Required | Description                                                                                 |
 |--------------|-------|----------|---------------------------------------------------------------------------------------------|
 | `templateName`| `-t`  | Yes   | Name of the template file to update (must exist in data_gen/templates/)         |
 | `sObject` | `-s`  | no  | Name of the Salesforce object to remove or update                                |
