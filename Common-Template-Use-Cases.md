@@ -442,7 +442,7 @@ This page will help you understand how to effectively use Smock-It data template
       "account": {
         "fieldsToExclude": ["industry"],
         "fieldsToConsider": {
-          "phone": ["9090909090", "987-654-3210", "555-555-5555"]
+          "phone": ["123-456-7890", "987-654-3210", "555-555-5555"]
         },
         "pickLeftFields": true
       }
@@ -570,7 +570,7 @@ This page will help you understand how to effectively use Smock-It data template
 | \[contact - count\] Set number of records                                              | `-`                                |
 | \[contact - fieldsToExclude\] List fields to exclude                                   | `-`                                |
 | \[contact - fieldsToConsider\] List fields to include                                  | `dp-country: [India], dp-State: [Rajasthan], dp-City: [Jaipur]`                           |
-| \[contact - pickLeftFields\] Generate for remaining fields?                 | `false`                              |
+| \[contact - pickLeftFields\] Generate for remaining fields?                 | `true`                              |
 | Override global settings for another object? (Y/n)                                              | `n`                                  |
 | Validate added sObjects and fields from your org? (Y/n)                                          | `n`                                  |
 
