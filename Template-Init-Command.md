@@ -1,4 +1,3 @@
-#  Init Command
 This command (`sf template init`) is used to create a template for generating test data. It asks you a set of questions to help customize the template based on your test data requirements. Once the questions are answered, a JSON template is generated, and folders are created where the template will be saved.
 The template includes questions related to the objects and fields you want to include, exclude, or keep as default (with pre-defined values).
 
