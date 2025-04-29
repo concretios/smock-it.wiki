@@ -27,7 +27,7 @@ After updating, it saves the template and logs a success message with the file l
 > Note: Parameters in square brackets [ ] are optional.
 ## Flag Supported
 
-| Flag                  | Short | Required | Description                                        |
+| Flag                  | Shorthand | Required | Description                                        |
 |-----------------------|-------|----------|----------------------------------------------------|
 | --sObject             | -s    | No       | Salesforce object name that needs to be configured |
 | --templateName        | -t    | Yes      | Name of the template JSON file                    |
