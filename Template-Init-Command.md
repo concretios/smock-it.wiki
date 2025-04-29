@@ -26,9 +26,6 @@ sf template init
 ```
 > After running this command, it asks a series of setup questions to help customize the template.
 
-<br>
-
-
 ## Flag Supported
 
 
