@@ -21,6 +21,6 @@
 
 ## [Usecases](https://github.com/concretios/smock-it/wiki/Common-Template-Use-Cases)
 
-## [Init Questionnaire Guide](https://github.com/concretios/smock-it/wiki/Guide:-Template-Init-Questionnaire)
+## [Init Questionnaire Guide](https://github.com/concretios/smock-it/wiki/Template-Init-Questionnaire)
 
 ## [GitHub Action Guide](https://github.com/concretios/smock-it/wiki/Smock%E2%80%90It-GitHub-Action)
