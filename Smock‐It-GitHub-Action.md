@@ -164,6 +164,8 @@ The `workflow_dispatch` trigger allows you to manually trigger the workflow with
 2. **org-alias**: (Optional) The alias for your Salesforce org. Defaults to `smockit`.
    - Example: `my-org-alias`
 
+---
+
 ## Example Usage
 
 ### Triggering the Workflow Manually
