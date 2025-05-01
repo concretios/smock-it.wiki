@@ -12,8 +12,8 @@ The **Smock-It GitHub Action** helps automate synthetic test data generation for
 4. [Example Usage](#example-usage)
    - [Triggering the Workflow Manually](#triggering-the-workflow-manually)
 5. [Output Artifacts](#output-artifacts)
-6. [Benefits of using smock-it's GitHub Action](#Benefits of using smock-it's GitHub Action in your CI/CD)
-6. [Troubleshooting](#troubleshooting)
+6. [Benefits of using smock-it's GitHub Action](#Benefits-of-using-smock-it's-GitHub-Action-in-your-CI/CD)
+7. [Troubleshooting](#troubleshooting)
 
 ---
 
