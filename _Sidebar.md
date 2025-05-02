@@ -4,7 +4,7 @@
 
 ## [Process Flow Diagram](https://github.com/concretios/smock-it/wiki/Process-Flow-Diagram)
 
-## Commands
+## [Commands](#commands)
 <details>
   <summary><strong>Template</strong></summary>
   
