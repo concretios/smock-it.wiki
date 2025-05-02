@@ -7,6 +7,11 @@ This page is a quick navigation guide to all the sections and guides in this wik
 A Quick guide to generate test data using default settings. No major customizations needed—great for understanding the workflow and testing before full setup. [Navigate Here](https://github.com/concretios/smock-it/wiki/Quick-Start-Guide)
 
 ---
+### 🔃 **Process Flow Diagram**
+
+This page shows the end-to-end flow for generating test data using Smock-it. [Navigate Here](https://github.com/concretios/smock-it/wiki/Process-Flow-Diagram)
+
+---
 ### ⚙️ **Commands**
 This section covers all the commands for creating templates and generating test data. [Navigate Here](https://github.com/concretios/smock-it/wiki#commands)
 
