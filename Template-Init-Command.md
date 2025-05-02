@@ -71,7 +71,7 @@ For the complete question guide, refer to  [Init Questionnaire Guide](https://gi
 ## 📘 Read More
 
 
-* [Init Questionnaire Guide](https://github.com/concretios/smock-it/wiki/).
+* [Init Questionnaire Guide](https://github.com/concretios/smock-it/wiki/Template-Init-Questionnaire).
 * [Common Template Use Cases](https://github.com/concretios/smock-it/wiki/Common-Template-Use-Cases).
 * [Data Generate](https://github.com/concretios/smock-it/wiki/Data-Generate-Command).
 
