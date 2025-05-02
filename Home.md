@@ -8,7 +8,7 @@ A Quick guide to generate test data using default settings. No major customizati
 
 ---
 ### ⚙️ **Commands**
-This section covers all the commands for creating templates and generating test data.
+This section covers all the commands for creating templates and generating test data. [Navigate Here](https://github.com/concretios/smock-it/wiki#commands)
 
 **_Template_** - To generate test data, you need a template first. This page lists all the commands with examples and simple explanations. Different data needs mean different templates.
 
