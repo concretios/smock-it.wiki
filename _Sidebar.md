@@ -2,6 +2,8 @@
 
 ## [Quick Start](https://github.com/concretios/smock-it/wiki/Quick-Start-Guide)
 
+## [Process Flow Diagram](https://github.com/concretios/smock-it/wiki/Process-Flow-Diagram)
+
 ## Commands
 <details>
   <summary><strong>Template</strong></summary>
