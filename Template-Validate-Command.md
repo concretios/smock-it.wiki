@@ -91,10 +91,10 @@ sf template validate -t case.json -a test-z1z3nrh9wmws@example.com
 ## 📘 Read More
 
 
- * [To create template (Template Init Command)](https://github.com/concretios/smock-it/wiki/Template-Init-Command )
+ * [To create template (Template Init Command)](https://github.com/concretios/smock-it/wiki/Template-Init-Command)
 
 
- * [To generate test data (Data Generate Command) ](https://github.com/concretios/smock-it/wiki/Data-Generate-Command )
+ * [To generate test data (Data Generate Command)](https://github.com/concretios/smock-it/wiki/Data-Generate-Command)
 
 
 
