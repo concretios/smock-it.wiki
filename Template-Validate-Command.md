@@ -25,7 +25,7 @@ The validate command in the smock-it Salesforce plugin validates a data template
 
  **Command Execution Format**
 ```bash
-sf template validate -t <yourTemplate.json> -a <orgAliasorusername>
+sf smockit template validate -t <yourTemplate.json> -a <orgAliasorusername>
 ```
 
 
@@ -39,7 +39,7 @@ sf template validate -t <yourTemplate.json> -a <orgAliasorusername>
 
 
 ## Example :
-To ensure the `case.json` data generation template is correctly configured, use the sf data validate command. This command checks the provided template to ensure all referenced Salesforce objects and fields exist in the target org, preventing errors during data generation.
+To ensure the `case.json` data generation template is correctly configured, use the sf smockit data validate command. This command checks the provided template to ensure all referenced Salesforce objects and fields exist in the target org, preventing errors during data generation.
 
 
  **Before executing the validate command** - case.json
@@ -74,7 +74,7 @@ To validate  the sObjects and fields of the case.json template, run:
 
 
 ```bash
-sf template validate -t case.json -a test-z1z3nrh9wmws@example.com
+sf smockit template validate -t case.json -a test-z1z3nrh9wmws@example.com
 ```
 
 
