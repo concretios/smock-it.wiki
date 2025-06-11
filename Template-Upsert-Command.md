@@ -1,4 +1,4 @@
-This command (`sf template upsert`) lets you easily add or update settings in a template file. You can choose things like the Salesforce object, how many records to include, which fields to exclude, which ones to include, and which to pick as default.  
+This command (`sf smockit template upsert`) lets you easily add or update settings in a template file. You can choose things like the Salesforce object, how many records to include, which fields to exclude, which ones to include, and which to pick as default.  
  > If the object isn’t already in the template, the command will ask if you want to add it, making the process smooth and simple.
 
 ## How Does It Work?
@@ -22,7 +22,7 @@ After updating, it saves the template and logs a success message with the file l
 **Command Execution Format:**
 
 ```bash
- sf template upsert -t <templateFileName> [-s <sObject>] [-c <recordCount>] [-x <namespaceToExclude>] [-f <outputFormat>] [-e <fieldsToExclude>] [-i <fieldsToConsider>] [-p <pickLeftFields>]
+ sf smockit template upsert -t <templateFileName> [-s <sObject>] [-c <recordCount>] [-x <namespaceToExclude>] [-f <outputFormat>] [-e <fieldsToExclude>] [-i <fieldsToConsider>] [-p <pickLeftFields>]
 ```
 > Note: Parameters in square brackets [ ] are optional.
 ## Flag Supported
@@ -71,7 +71,7 @@ In this example, using the `lead_creation.json` template, we update the `count` 
 ```
 **Executing upsert Command**
 ```bash
-sf template upsert -t lead_creation.json -f json -s lead -c 20 -e email -i "lastName: [sanyam]" -p
+sf smockit template upsert -t lead_creation.json -f json -s lead -c 20 -e email -i "lastName: [sanyam]" -p
 ```
 
 **After executing the upsert command:** - lead_creation.json will get updated as shown below.
