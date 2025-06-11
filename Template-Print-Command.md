@@ -25,7 +25,7 @@ The print command in smock-it displays the contents of a Salesforce data generat
 
 **Command Execution Format**
 ```bash
-sf template print -t <templateFileName>
+sf smockit template print -t <templateFileName>
 ```
 This command displays the contents of a specified template for review before data generation.
 
@@ -47,7 +47,7 @@ This command displays the contents of a specified template for review before dat
 ## Example : 
 
 
-Let's take an example where you want to review the configuration of the `account.json` template before generating data. The sf print command helps you quickly display the contents of your Salesforce data generation template, ensuring that all configurations, field rules, and predefined values are correct.
+Let's take an example where you want to review the configuration of the `account.json` template before generating data. The sf smockit template print command helps you quickly display the contents of your Salesforce data generation template, ensuring that all configurations, field rules, and predefined values are correct.
 
 
  **Before executing print command Template** - account.json
@@ -82,7 +82,7 @@ To view the contents of the account.json template and ensure its accuracy, run:
 
 
 ```bash
-sf template print -t account.json
+sf smockit template print -t account.json
 ```
 
 
