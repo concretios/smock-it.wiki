@@ -58,7 +58,7 @@ Creating a template is quick and straightforward. You can either build a templat
 ### Try Out a Default Template
 
 ```
-sf template init --default
+sf smockit template init --default
 ```
 
 This command skips the questionnaire and generates a default template directly.
@@ -96,7 +96,7 @@ This will display a list of all the orgs you've authenticated, along with their 
 With your org authenticated and the template configured, you're ready to generate data. Run the following command to begin the data generation process:
 
 ```
-sf data generate -t <template_name> -a <username_alias>
+sf smockit data generate -t <template_name> -a <username_alias>
 ```
 
 Data will be generated in the selected format (CSV, JSON, or DI).
