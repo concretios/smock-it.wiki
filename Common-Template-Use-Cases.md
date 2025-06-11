@@ -20,7 +20,7 @@ This page will help you understand how to effectively use Smock-It data template
 
 ### Important
 1. This page uses shorthand versions of the actual questionnaires to keep it concise. For detailed information on data template, please refer to the "Init Questionnaire" page.
-2. Once the data template is configured as per requirements, use the data generate command with the template name and alias/username `sf data generate -t templateName -a alias/username`
+2. Once the data template is configured as per requirements, use the data generate command with the template name and alias/username `sf smockit data generate -t templateName -a alias/username`
 3. If validation is skipped on template creation, Smock-It automatically performs it during data generation.
 4. For a clearer understanding of **How data template JSON is generated from Questionnaires**, follow Use Cases in order, starting from Use Case 1.
 5. A `-` in the questionnaire response signifies that the input for specific question is being intentionally skipped.
@@ -35,7 +35,7 @@ This page will help you understand how to effectively use Smock-It data template
 1. Run the following command in your terminal:
 
    ```bash
-   sf template init
+   sf smockit template init
    ```
 
 
@@ -756,8 +756,8 @@ Generate 5 Opportunity records with data populated for all fields.
 **Steps to Execute**
 
 
-1. Configure a template with csv or json format using `sf template init`
-2. Execute `sf data upload -u fileName -s sObjectName - a orgAliasOrUserName`
+1. Configure a template with csv or json format using `sf smockit template init`
+2. Execute `sf smockit data upload -u fileName -s sObjectName - a orgAliasOrUserName`
 
 
 > Important ⚠️  
