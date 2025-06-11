@@ -32,7 +32,7 @@ The generate command in the **smock-it Salesforce plugin** automates the generat
 
  **Command Execution Format**
 ```bash
-sf data generate --t <yourTemplate.json> --a <orgAliasorusername> --s[sObjectName]
+sf smockit data generate --t <yourTemplate.json> --a <orgAliasorusername> --s[sObjectName]
 ```
 > Note: Parameters in square brackets [ ] are optional.
 
@@ -55,7 +55,7 @@ This command generates test data based on the specified template and inserts or 
 ## Example : 
 
 
-Let's take an example where you have the `contact.json` template. This template defines the configurations for generating test data for the Contact object in Salesforce. Using the sf data generate command, you can generate and insert test data based on the template’s specifications, including fields, record count, and any exclusions or predefined values.
+Let's take an example where you have the `contact.json` template. This template defines the configurations for generating test data for the Contact object in Salesforce. Using the sf smockit data generate command, you can generate and insert test data based on the template’s specifications, including fields, record count, and any exclusions or predefined values.
 
 
  **Before executing the generate command** - contact.json
@@ -93,7 +93,7 @@ To generate test data using the `contact.json` template and connect to a Salesfo
 
 **Executing data generate command**
 ```bash
-sf data generate -t contact.json -a test-oevhm9jkk3bx@example.com
+sf smockit data generate -t contact.json -a test-oevhm9jkk3bx@example.com
 ```
 The generated output will appear in the data_gen/output/ folder in your chosen output formats .
 
