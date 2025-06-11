@@ -29,7 +29,7 @@ Saves the IDs of successfully created records to a JSON file in the output direc
 
 **Command Execution Format:**
 ```bash
-sf data upload -u <fileName> -s <sObject> -a <orgAliasOrUserName>
+sf smockit data upload -u <fileName> -s <sObject> -a <orgAliasOrUserName>
 ```
 
 ## Flags Supported
@@ -68,7 +68,7 @@ I have a JSON file located in the `data_gen/output` folder, and I want to insert
 **Executing upload Command**
 
 ```bash
-sf data upload -u home__c_2025-04-29_11-16-32-206Z.json -s home__c -a myOrg
+sf smockit data upload -u home__c_2025-04-29_11-16-32-206Z.json -s home__c -a myOrg
 ```
 
 **After executing the upload command:** -  A new JSON file containing the IDs of the created records is generated in the data_gen/output folder.
