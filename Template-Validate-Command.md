@@ -39,7 +39,7 @@ sf smockit template validate -t <yourTemplate.json> -a <orgAliasorusername>
 
 
 ## Example :
-To ensure the `case.json` data generation template is correctly configured, use the sf smockit data validate command. This command checks the provided template to ensure all referenced Salesforce objects and fields exist in the target org, preventing errors during data generation.
+To ensure the `case.json` data generation template is correctly configured, use the sf smockit template validate command. This command checks the provided template to ensure all referenced Salesforce objects and fields exist in the target org, preventing errors during data generation.
 
 
  **Before executing the validate command** - case.json
