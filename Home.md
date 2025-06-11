@@ -21,7 +21,7 @@ This section covers all the commands for creating templates and generating test 
 
 ---
 ### 📝 **Init Questionnaire Guide**
-This page provides a complete guide for all the template questions triggered after running the sf template init command in the CLI. [Navigate Here](https://github.com/concretios/smock-it/wiki/Template-Init-Questionnaire)
+This page provides a complete guide for all the template questions triggered after running the sf smockit template init command in the CLI. [Navigate Here](https://github.com/concretios/smock-it/wiki/Template-Init-Questionnaire)
 
 ---
 ### 📋 **Usecases** 
