@@ -1,4 +1,4 @@
-This command (`sf template init`) is used to create a template for generating test data. It asks you a set of questions to help customize the template based on your test data requirements. Once the questions are answered, a JSON template is generated, and folders are created where the template will be saved.
+This command (`sf smockit template init`) is used to create a template for generating test data. It asks you a set of questions to help customize the template based on your test data requirements. Once the questions are answered, a JSON template is generated, and folders are created where the template will be saved.
 The template includes questions related to the objects and fields you want to include, exclude, or keep as default (with pre-defined values).
 
 
@@ -21,7 +21,7 @@ After saving, it shows a success message and the location of the template file.
 
 **Command Execution Format**
 ```bash
-sf template init
+sf smockit template init
 ```
 > After running this command, it asks a series of setup questions to help customize the template.
 
@@ -39,7 +39,7 @@ In this example, we create a default template called `default_data_template.json
 
 **Executing default init Command**
 ```bash
-sf template init --default
+sf smockit template init --default
 ```
 **After executing the default init command:** - default_data_template.json will be created at `data_gen > templates`
 ```json
