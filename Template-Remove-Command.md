@@ -1,4 +1,4 @@
-This command `(sf template remove)` allows users to selectively remove specific configurations from an existing data template. You can remove settings such as record count, namespaces, output format, fields to consider and fields to exclude. However, please note that the record count and language settings cannot be removed globally, and at least one output format must always be specified for the template to function correctly.
+This command `(sf smockit template remove)` allows users to selectively remove specific configurations from an existing data template. You can remove settings such as record count, namespaces, output format, fields to consider and fields to exclude. However, please note that the record count and language settings cannot be removed globally, and at least one output format must always be specified for the template to function correctly.
 
 ## How Does It Work?
 The `template remove` command is used to selectively remove configuration settings, fields, or objects from a data template file.
@@ -19,7 +19,7 @@ The `template remove` command is used to selectively remove configuration settin
 
 **Command Execution Format:**
 ```bash
-sf template remove -t <templateFileName> [-s <sObject>] [-c <recordCount>] [-x <namespaceToExclude>] [-f <outputFormat>] [-e <fieldsToExclude>] [-i <fieldsToConsider>] [-p <pickLeftFields>]
+sf smockit template remove -t <templateFileName> [-s <sObject>] [-c <recordCount>] [-x <namespaceToExclude>] [-f <outputFormat>] [-e <fieldsToExclude>] [-i <fieldsToConsider>] [-p <pickLeftFields>]
 ```
 > Note: Parameters in square brackets [ ] are optional.
 
@@ -73,7 +73,7 @@ In this example, we have a template called `lead_creation.json`, from which we w
 **Executing remove Command**
 
 ```bash
-sf template remove -t lead_creation.json -s lead -c -e fax -i company
+sf smockit template remove -t lead_creation.json -s lead -c -e fax -i company
 ```
 
 **After executing the remove command:** - lead_creation.json 
