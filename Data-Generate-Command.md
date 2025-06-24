@@ -9,11 +9,11 @@ The generate command in the **smock-it Salesforce plugin** automates the generat
 
 - **Template Loading & Validation** :
   Loads a template file (JSON) describing SObjects, fields, and data generation rules, and validates the configuration.
-- **Salesforce Connection**:
+- **Salesforce Connection** : 
   Connects to the specified Salesforce org using the provided alias.
-- **Field Configuration**:  
+- **Field Configuration** : 
   Retrieves Salesforce metadata and prepares valid field values based on the template, handling picklists, references, and dependencies.
-- **Data Generation**:  
+- **Data Generation** : 
   Uses the `smockit-data-engine` to generate synthetic data for each SObject and field, applying any special rules or value lists configured in the template.
 - **Output Handling**:  
   - Outputs generated data as **JSON**, **CSV**, and **DI (Data Insert)** files into the `data_gen/output/` directory.
@@ -32,7 +32,7 @@ The generate command in the **smock-it Salesforce plugin** automates the generat
 
  **Command Execution Format**
 ```bash
-sf smockit data generate --t <yourTemplate.json> --a <orgAliasorusername> --s[sObjectName]
+sf smockit data generate -t <yourTemplate.json> -a <orgAliasorusername> 
 ```
 > Note: Parameters in square brackets [ ] are optional.
 
@@ -50,6 +50,8 @@ This command generates test data based on the specified template and inserts or 
 | --templateName | -t  |  Yes   | The name of the template JSON file to validate (with or without `.json` extension).         |
 |--aliasOrUsername       | -a  |  Yes   | The Salesforce org alias or username to use for validation.                                |
 | --sObject      | -s  |  No    | (Optional) Name of a specific SObject to generate data  |
+| --excludeSObjects      | -z  |  No    | (Optional) Name of a specific SObject to exclude for generating data from the given template|
+| --recordType      | -r  |  No    | (Optional) Name of a record type of SObject to generate data  |
 
 
 ## Example : 
@@ -95,7 +97,7 @@ To generate test data using the `contact.json` template and connect to a Salesfo
 ```bash
 sf smockit data generate -t contact.json -a test-oevhm9jkk3bx@example.com
 ```
-The generated output will appear in the data_gen/output/ folder in your chosen output formats .
+The generated output will appear in the data_gen/output/ folder in your chosen output formats.
 
 
  **After executing the command**
