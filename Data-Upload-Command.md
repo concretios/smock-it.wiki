@@ -1,16 +1,16 @@
-The data upload command is designed to automate the process of uploading data into multiple Salesforce orgs using either JSON or CSV files. This command ensures that all required fields, including references and picklists, are correctly populated, and handles parent-child relationships by creating necessary parent records if they do not exist
+The data upload command is designed to automate the process of uploading data into multiple Salesforce orgs using JSON files. This command ensures that all required fields and picklists are correctly populated, and handles parent-child relationships by creating necessary parent records if they do not exist
 
 ## How Does It Work?
-The upload command reads a JSON or CSV file containing records for a specified Salesforce object (sObject), validates and enhances the data, and inserts the records into one or multiple Salesforce orgs. It automatically handles references, picklists, and parent record dependencies, and saves the created record IDs for future use.
+The upload command reads a JSON file containing records for a specified Salesforce object (sObject), validates and enhances the data, and inserts the records into one or multiple Salesforce orgs. It automatically handles references, picklists, and parent record dependencies, and saves the created record IDs for future use.
 
 * **File Validation:**
-The command checks the provided file (via the -u or --uploadFile flag) for correct format and existence. Only .json and .csv files are supported.
+The command checks the provided file (via the -u or --uploadFile flag) for correct format and existence. Only the .json file is supported.
 * **Salesforce Connection:**
 Establishes a connection to the Salesforce org using the provided alias or username (-a or --alias).
 * **Metadata Fetching:**
 Retrieves metadata for the target sObject to identify required fields, references, and picklists.
 * **Parent Record Handling:**
-For reference fields, the command checks if parent records exist. If not, it creates them recursively up to a safe depth.
+For reference fields, it generates new parent records recursively, with a safe depth limit.
 * **Record Insertion:**
 Inserts the processed records into Salesforce. If any records fail to insert, an error is thrown.
 * **Result Saving:**
@@ -21,7 +21,7 @@ Saves the IDs of successfully created records to a JSON file in the output direc
 
  **Prerequisites**
 
-- It is mandatory to have a JSON or CSV file in the `data_gen > output` folder.
+- It is mandatory to have a JSON in the `data_gen > output` folder.
 - All fields in the JSON must exist in the target org.
 - Extra fields in the target org (not in JSON) are fine if they are not required.
 - If a required field is missing from the JSON, the operation should fail.
@@ -35,7 +35,7 @@ sf smockit data upload -u <fileName> -s <sObject> -a <orgAliasOrUserName>
 ## Flags Supported
 | Flag         | Shorthand | Required | Description                                                                                 |
 |--------------|-------|----------|---------------------------------------------------------------------------------------------|
-| `uploadFile`| `-u`  |  Yes   | Path to the upload file (.json or .csv)         |
+| `uploadFile`| `-u`  |  Yes   | Path to the upload file (.json)         |
 | `alias or Username` | `-a`  |  Yes   | The Salesforce org alias or username to use for data Upload.                                |
 | `sObject`| `-s`  |  Yes   | Salesforce sObject API name to insert records into        |
 
@@ -89,4 +89,4 @@ sf smockit data upload -u home__c_2025-04-29_11-16-32-206Z.json -s home__c -a my
 ```
 ## 📘 Read More
 - To create template [Init Command](https://github.com/concretios/smock-it/wiki/Template-Init-Command )
-- To Generate JSON or CSV [Generate Command](https://github.com/concretios/smock-it/wiki/Data-Generate-Command)
+- To Generate JSON [Generate Command](https://github.com/concretios/smock-it/wiki/Data-Generate-Command)
