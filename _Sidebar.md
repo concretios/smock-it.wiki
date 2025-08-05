@@ -20,6 +20,9 @@
   #### 1. [Generate](https://github.com/concretios/smock-it/wiki/Data-Generate-Command)
   #### 2. [Upload](https://github.com/concretios/smock-it/wiki/Data-Upload-Command)
 </details>
+<details>
+  <summary><strong>[Template](https://test.com)</strong></summary>
+</details>
 
 ## [Usecases](https://github.com/concretios/smock-it/wiki/Common-Template-Use-Cases)
 
