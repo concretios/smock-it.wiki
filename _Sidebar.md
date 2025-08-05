@@ -21,7 +21,7 @@
   #### 2. [Upload](https://github.com/concretios/smock-it/wiki/Data-Upload-Command)
 </details>
 <details>
-  <summary><strong>[Template](https://test.com)</strong></summary>
+  <strong>[Template](https://test.com)</strong>
 </details>
 
 ## [Usecases](https://github.com/concretios/smock-it/wiki/Common-Template-Use-Cases)
