@@ -1,4 +1,4 @@
-The promptify command simplifies and accelerates the test data generation process by allowing users to describe their data needs using plain english. Instead of running two separate commands, sf smockit template init followed by sf smockit data generate, users can now execute sf smockit promptify to generate both the template and data in a single, streamlined workflow.
+The promptify command simplifies and accelerates the test data generation process by allowing users to describe their data needs using plain english. Instead of running two separate commands, `sf smockit template init` followed by `sf smockit data generate`, users can now execute `sf smockit promptify` to generate both the template and data in a single, streamlined workflow.
 
 Just provide a natural language prompt (e.g., "**Generate 10 Account records excluding email, phone number, and job title**") and Smock-it handles both template and data generation in one go.
 
@@ -17,7 +17,7 @@ Before you get started, make sure you have:
 
 
 -   **Uses OpenAI**: Converts your natural language prompt into a structured JSON template using OpenAI's API.
--   **Takes user's instruction or prompt**: Accepts a simple English description of the data you want to generate (e.g., "Create 20 Leads without phone numbers").
+-   **Takes user's instruction or prompt**: Accepts a simple English description of the data you want to generate (e.g., "**Create 20 Leads without phone numbers**").
 -   **Asks username/alias**: Requests the Salesforce username or alias to identify the org where data will be generated.
 -   **Asks output formats**: This prompts you to choose one or more output formats, such as CSV, JSON, or Data Import (DI).
 -   **Saves template**: Stores the final JSON template file in the data_gen/templates directory for reuse.
@@ -27,10 +27,10 @@ Before you get started, make sure you have:
 ## Example with Step-by-Step Process
 
 
-1.  **Run the Promptify Command**: sf smockit promptify
+1.  **Run the Promptify Command**: `sf smockit promptify`
 2.  **Enter Registered Email (One-Time)**: You'll be prompted to enter the email used for your Smock-it signup. If you're not registered, Smock-it will provide a sign-up link.
 3.  **Provide OpenAI API Key**: If the key isn't already set, you'll be prompted to enter it. Once entered, it gets stored in your environment variables for future use.
-4.  **Enter a Prompt**: Type a natural language instruction describing the data you want: Generate 100 account records, excluding phone and website, and Name set to testName.
+4.  **Enter a Prompt**: Type a natural language instruction describing the data you want: **Generate 100 account records, excluding phone and website, and Name set to testName**.
 5.  **Provide Salesforce Alias or Username**: Enter the alias or username of your target Salesforce org: testOrg
 6.  **Select Output Format(s)**: Choose one or more formats for the output: we're selecting all three: CSV, JSON, and DI (Data Import).
 7.  **Template Creation**: Smock-it creates a JSON file and saves it in the data_gen/templates folder.
