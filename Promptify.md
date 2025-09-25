@@ -1,4 +1,4 @@
-The promptify command simplifies and accelerates the test data generation process by allowing users to describe their data needs using plain English. Instead of running two separate commands, sf smockit template init followed by sf smockit data generate, users can now execute sf smockit promptify to generate both the template and data in a single, streamlined workflow.
+The promptify command simplifies and accelerates the test data generation process by allowing users to describe their data needs using plain english. Instead of running two separate commands, sf smockit template init followed by sf smockit data generate, users can now execute sf smockit promptify to generate both the template and data in a single, streamlined workflow.
 
 Just provide a natural language prompt (e.g., "Generate 10 Account records excluding email, phone number, and job title") and Smock-it handles both template and data generation in one go
 
