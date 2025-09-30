@@ -24,8 +24,8 @@
 <details>
   <summary><strong>Promptify</strong></summary>
   
-  #### 1. [How it works?](https://github.com/concretios/smock-it/wiki/Promptify)
-  #### 2. [Promptify Usecases](https://github.com/concretios/smock-it/wiki/Promptify-Use-Cases)
+  #### 1. [How it works? ](https://github.com/concretios/smock-it/wiki/Promptify)
+  #### 2. [Promptify Usecases ](https://github.com/concretios/smock-it/wiki/Promptify-Use-Cases)
 </details>
 
 ## [Usecases](https://github.com/concretios/smock-it/wiki/Common-Template-Use-Cases)
