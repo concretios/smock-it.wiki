@@ -14,7 +14,7 @@ With Promptify, there’s no need to navigate the template init questionnaire or
 3.  Enter **OpenAI API Key** (one-time for first-time users): Required for generating JSON templates from natural language prompts. Once entered, it’s saved in your environment variables.
 
 
-_For first-time users, providing the registered email and OpenAI API key is required only once. For all subsequent uses, these steps are not needed, and the workflow remains the same._
+**For first-time users, providing the registered email and OpenAI API key is required only once. For all subsequent uses, these steps are not needed, and the workflow remains the same.**
 
 ### 1️⃣ Generate 5 Account Records in CSV and JSON Formats Using Promptify (Instant Generation)
 
