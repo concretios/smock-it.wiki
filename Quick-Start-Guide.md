@@ -51,17 +51,38 @@ This command will list all installed plugins. You should see **smock-it** listed
 
 ## Step 2\. Create a Template
 
-Templates are essential for generating test data, they define what kind of data smock-it should generate. You can also set specific conditions within the template to tailor the output to your testing needs.
+Templates are essential for generating test data, as they define the type of data Smock-it should generate. You can also set specific conditions within the template to tailor the output to your testing needs.
 
 Creating a template is quick and straightforward. You can either build a template from scratch or generate a default one.
 
+With the v4 release, Smock-it supports default templates for Health Cloud, TaskRay, CPQ, and Sales Process use cases.
+
 ### Try Out a Default Template
+
+You can generate default templates using either the full flag or the short flag.
 
 ```
 sf smockit template init --default
+sf smockit template init --default / -d
+sf smockit template init --salesprocess / -s
+sf smockit template init --taskray / -t
+sf smockit template init --cpq / -c
+sf smockit template init --healthcloud / -h
 ```
+To initialize all default templates at once, use:
 
-This command skips the questionnaire and generates a default template directly.
+```
+sf smockit template init --all / -a
+```
+These commands will skip the questionnaire and generate a default template directly.
+
+### Create a Template from Scratch
+
+To create customized templates using a questionnaire, use:
+
+```
+sf smockit template init
+```
 
 For more details on customized template creation, refer to the [template init command](https://github.com/concretios/smock-it/wiki/Template-Init-Command).
 
