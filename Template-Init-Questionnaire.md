@@ -2,12 +2,16 @@ This interactive setup page helps you build powerful, reusable data templates fo
 
 This page makes it easier to:
  
-✅ Define what kind of data you need  
-✅ Set your output format (CSV, JSON, or DI(Direct Insertion into Salesforce))  
-✅ Specify the test data count            
-✅ Define object for data generate.  
-✅ Apply filters or constraints          
-✅ Choose which fields to include or exclude    
+✅ Define what kind of data you need   
+✅ Set your output format (CSV, JSON, or DI – Direct Insertion into Salesforce)   
+✅ Specify the test data count   
+✅ Define the root object for data generation  
+✅ Configure related sObjects to generate and manage child/parent data hierarchies  
+* Generate child records (e.g., Account → Contacts → Opportunities)   
+* Control record counts and relationships per related sObject  
+
+✅ Apply filters or constraints on both root and related sObjects  
+✅ Choose which fields to include or exclude at each object level  
 
 
 ---
@@ -43,7 +47,7 @@ In Salesforce orgs with managed packages, excluding unnecessary namespaces preve
 > Quick Tip 💡 To select multiple output formats, use the **spacebar** key.
 
 
-### 4️⃣ Specify test data count (e.g. 5\) (default: 1): `200`
+### 4️⃣ Specify test data count (default: 1): `200`
 
 
 Specify the number of records to generate. This is a global test data count that applies to all SObjects within the template unless a specific count is defined at the SObject level.
@@ -64,7 +68,7 @@ Provide comma-separated Salesforce object API names (e.g., `Account, Contact`) t
 Customize settings per SObject instead of relying on global settings for more flexible and object-specific data generation.          
 
 
-To customize the object level settings, reply with `Y`, and refer to [Object Customization Questionnaire](https://github.com/concretios/smock-it/wiki/Guide:-Template-Init-Questionnaire#object-customization-questionnaire) section below.
+To customize the object level settings, reply with `Y`, and refer to [Object Customization Questionnaire](https://github.com/concretios/smock-it/wiki/Template-Init-Questionnaire#object-customization-questionnaire) section below.
 
 
 > Note: As a result, the list of provided SObjects will be returned.
@@ -143,14 +147,14 @@ Smock-It will generate random, unique values for both fields.
 
 **III\. Dependent Picklist Fields:**
 Maintain field order. For example:
-`dp-country__c: [USA], dp-state__c: [California]`
-dp-state__c will only take values like California if dp-country__c is set to USA.
+`country__c: [USA], state__c: [California]`
+state__c will only take values like California if country__c is set to USA.
 
 
 **IV\. Custom + Random Values Combined:**
 Combine custom and random values in one input:
-`name: [Mark, John], email, phone, dp-country__c: [USA], dp-state__c: [California]`
-Here, name has predefined values, email and phone are randomly generated, and dp-country__c and dp-state__c are fixed based on the dependent relationship.
+`name: [Mark, John], email, phone, country__c: [USA], state__c: [California]`
+Here, name has predefined values, email and phone are randomly generated, and country__c and state__c are fixed based on the dependent relationship.
 
 
 **5️⃣ \[account \- pickLeftFields\] Generate Data for Unspecified Fields? (true/false):** `true`
@@ -172,6 +176,32 @@ The pickLeftFields setting controls whether Smock-It should auto-generate values
 
 * Only the fields listed in fieldsToConsider will have data generated.  
 * All other fields will remain empty unless they are required. In such cases, Smock-It will provide the necessary values.
+
+
+**6️⃣ \[account \- relatedSObjects\] Add a related (child) SObject? (Y/n):** `Y`
+
+
+The 'Add a related (child) SObject' setting allows users to generate hierarchical Salesforce data by defining parent–child relationships within a single template.
+
+
+>If relatedSObjects= Y
+
+
+* You are prompted to enter the child SObject API name (e.g., Contact).  
+* The same customization questionnaire is displayed for the child object.  
+* Child records are automatically linked to their parent using Salesforce relationship fields.
+* The child record count is applied per parent record.
+
+
+>If relatedSObjects= n
+
+
+* No child SObject is added at the current level.  
+* Smock-It exits the child-creation flow for that object.  
+* Child records are automatically linked to their parent using Salesforce relationship fields.
+* The process continues to:
+  * Ask for another related SObject under the same parent, or
+  * Move to the next configuration step in the template.
 
 
 ---
@@ -200,9 +230,14 @@ The pickLeftFields setting controls whether Smock-It should auto-generate values
         "fieldsToConsider": {  
           "name": [],  
           "email": [],  
-          "dp-country__c": ["USA"],  
-          "dp-state__c": ["California"]  
+          "country__c": ["USA"],  
+          "state__c": ["California"]  
         },  
+        "relatedSObjects": [  
+          {  
+            "contact": {}  
+          }  
+        ]  
         "pickLeftFields": true  
       }  
     }  
