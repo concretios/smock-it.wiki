@@ -30,11 +30,16 @@ sf smockit template init
 
 | Flag            |Shorthand   | Required | Description                                          |
 |------------------|--|---|---------------------------------------------------|
-| `--default`       | `-`| No|Creates a template with predefined configuration.                  |
+| `--default`       | `-`| No|Creates a Default template with predefined configuration.                  |
+| `--salesprocess`       | `-`| No|Creates a Sales Process template with predefined configuration.                  |
+| `--taskray`       | `-`| No|Creates a Taskray template with predefined configuration.                  |
+| `--cpq`       | `-`| No|Creates a CPQ template with predefined configuration.                  |
+| `--healthcloud`       | `-`| No|Creates a Health Cloud template with predefined configuration.                  |
+| `--all`       | `-`| No|Creates All default templates.                  |
 
 
 ## Example :
-In this example, we create a default template called `default_data_template.json`, which defines the structure for generating `Account`, `Contact`, and `Lead` records, with customizations for the `Lead` object such as generating 5 records, excluding `fax` and `website`, and including specific values for `email` and `phone`.
+In this example, we create a default template called `default_data_template.json`, which defines the structure for generating `Account` and `Lead` records, with `Account` acting as the parent object and `Contact` as its child. The template generates one `Account` record with a predefined value for the `name` field while excluding the `fax` field. For each `Account`, one related `Contact` child record is generated, with specific values provided for `LastName` and `email`. Additionally, one standalone `Lead` record is generated using default field selection behavior. The output is produced in both `di` and `json` formats, with `pickLeftFields` enabled to automatically include remaining eligible fields where applicable.
 
 
 **Executing default init Command**
@@ -45,19 +50,37 @@ sf smockit template init --default
 ```json
 {
   "namespaceToExclude": [],
-  "outputFormat": ["csv", "json"],
+  "outputFormat": ["di", "json"],
   "count": 1,
   "sObjects": [
-    {"account": {}},
-    {"contact": {}},
     {
-      "lead": {
-        "count": 5,
-        "fieldsToExclude": ["fax", "website"],
+      "Account": {
+        "count": 1,
         "fieldsToConsider": {
-          "email": ["smockit@gmail.com"],
-          "phone": ["9090909090","6788899990"]
+        "name": ["John"]
         },
+        "fieldsToExclude": ["fax"],
+        "pickLeftFields": true,
+        "relatedSObjects": [
+          {
+            "Contact": {
+              "count": 1,
+              "fieldsToConsider": {
+               "LastName": ["Smith"],    
+               "email": ["smith@gmail.com"]
+               },
+              "fieldsToExclude": [],
+              "pickLeftFields": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "Lead": {
+        "count": 1,
+        "fieldsToConsider": {},
+        "fieldsToExclude": [],
         "pickLeftFields": true
       }
     }
@@ -65,7 +88,7 @@ sf smockit template init --default
 }
    
 ```
-For the complete question guide, refer to  [Init Questionnaire Guide](https://github.com/concretios/smock-it/wiki/).
+For the complete question guide, refer to  [Init Questionnaire Guide](https://github.com/concretios/smock-it/wiki/Template-Init-Questionnaire).
 
 
 ## 📘 Read More
