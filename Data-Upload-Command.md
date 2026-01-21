@@ -42,25 +42,28 @@ sf smockit data upload -u <fileName> -s <sObject> -a <orgAliasOrUserName>
 ## Example : 
 I have a JSON file located in the `data_gen/output` folder, and I want to insert its data into the target org.
 
-**Before Executing the `upload` command** - home__c_2025-04-29_11-16-32-206Z.json
+**Before Executing the `upload` command** - account_2025-04-29_11-16-32-206Z.json
 
 ```json Data
 [
   {
-    "Name": "Joe Brown",
-    "abcd__c": "10% off with student ID",
-    "def__c": "Pro Plus",
-    "check__c": "Review project budget variances",
-    "Account__c": "001NS00001FGq1YYAT",
-    "ref__c": "a1SNS000003s6go2AA"
-  },
-  {
-    "Name": "Chris Jones",
-    "abcd__c": "5% off on all online orders",
-    "def__c": "Basic Exclusive",
-    "check__c": "Update project approval process",
-    "Account__c": "001NS00001FHCgLYAX",
-    "ref__c": "a1SNS000003s6go2AA"
+    "Name": "Blue Sky Solutions-Fleet",
+    "Phone": "8903429562",
+    "relatedSObjects": [
+      {
+        "sObject": "contact",
+        "records": [
+          {
+            "LastName": "Hebert",
+            "AccountId": "ParentId",
+            "relatedSObjects": []
+          }
+        ],
+        "parentFieldName": {
+          "AccountId": "Account"
+        }
+      }
+    ]
   }
 ]
 ```
@@ -68,22 +71,18 @@ I have a JSON file located in the `data_gen/output` folder, and I want to insert
 **Executing upload Command**
 
 ```bash
-sf smockit data upload -u home__c_2025-04-29_11-16-32-206Z.json -s home__c -a myOrg
+sf smockit data upload -u account_2025-04-29_11-16-32-206Z.json -s account -a myOrg
 ```
 
 **After executing the upload command:** -  A new JSON file containing the IDs of the created records is generated in the data_gen/output folder.
 
 ```json
 {
-  "Account": [
-    "001GA000050yJ20YAE"
+  "account": [
+    "001dL00001qDGuvQAG"
   ],
-  "ref__c": [
-    "a1RGA00000VmRwM2AV"
-  ],
-  "home__c": [
-    "a1SGA0000088k9q2AA",
-    "a1SGA0000088k9r2AA"
+  "contact": [
+    "003dL00001fjg6EQAQ"
   ]
 }
 ```
