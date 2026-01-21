@@ -1,19 +1,25 @@
-This command (`sf smockit template init`) is used to create a template for generating test data. It asks you a set of questions to help customize the template based on your test data requirements. Once the questions are answered, a JSON template is generated, and folders are created where the template will be saved.
-The template includes questions related to the objects and fields you want to include, exclude, or keep as default (with pre-defined values).
+This command (`sf smockit template init`) is used to create templates for generating Salesforce test data. It supports interactive template creation as well as ready-to-use default templates provided by Smock-It.
+
+**In interactive mode**, the command asks a set of questions to customize the template based on your data requirements, such as objects, fields to include or exclude, record counts etc. After completing the setup, a JSON template is generated and saved in the appropriate folder structure. 
+
+**In default template mode**, Smock-It generates preconfigured, end-to-end templates for common Salesforce processes like **Sales Process, CPQ, Health Cloud, and TaskRay**, allowing you to create test data within seconds without answering any questions. 
+
+In both cases, the generated template defines how objects and fields are populated, excluded, or assigned default values. 
 
 
 ## How Does It Work?
 * **Creates Folder Structure:**
 It creates a `data_gen` folder in the current directory, along with `output` and `templates` subfolders. If any of these folders already exist, their creation is skipped.
-* **Interactive Setup:**
-It walks you through a series of questions to configure the template. It ask questions like template name, excluded namespaces, output formats (CSV, JSON, or DI), record counts, sObjects and fields.
+* **Template Setup:**
+  * In **interactive mode**, Smock-It walks you through a series of questions such as template name, excluded namespaces, output formats (CSV, JSON, or DI), record counts, SObjects, and fields.
+  * In **default template mode**, Smock-It skips the questions and directly creates a fully preconfigured template for the selected process.
 * **Object-Level Customization:**
-You can select which Salesforce objects to generate data for and can customize settings like fields, and record count per object.
+Interactive templates allow you to customize objects, fields, and record counts per SObject.  
+Default templates already include predefined object hierarchies and configurations, which can be modified later if needed.
 *  **Validation(optional):**
 Once the template setup is complete, it saves the config to a JSON file. You can optionally validate it against a Salesforce org to ensure everything matches your metadata.
 * **Confirmation:**
-After saving, it shows a success message and the location of the template file.
-
+After completion, Smock-It displays a success message along with the location of the generated template file.
 
 ## Using Init Command
 **Prerequisites**
@@ -21,9 +27,9 @@ After saving, it shows a success message and the location of the template file.
 
 **Command Execution Format**
 ```bash
-sf smockit template init
+sf smockit template init [--default] [--salesprocess] [--taskray] [--cpq] [--healthcloud] [--all]
 ```
-> After running this command, it asks a series of setup questions to help customize the template.
+> After running this command, Smock-It either guides you through interactive setup questions to customize the template or directly generates a predefined default template, depending on the flags used.
 
 ## Flag Supported
 
