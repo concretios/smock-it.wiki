@@ -87,7 +87,7 @@ The template specifies how many records to create, which fields to include or ex
             "Contact": {
               "count": 1,
               "fieldsToConsider": {
-                "firstname": []
+                "accountId": []
               },
               "fieldsToExclude": [
                 "fax"
@@ -100,7 +100,6 @@ The template specifies how many records to create, which fields to include or ex
     }
   ]
 }
-
 ```
 
 
@@ -117,34 +116,38 @@ Below is an example of the generated JSON output showing Accounts with related C
 ```json
 [
   {
-    "Name": "Edwards-Johnson-Laila",
+    "Name": "TechRevolution-Cortney",
     "relatedSObjects": [
       {
         "sObject": "Contact",
         "records": [
           {
-            "FirstName": "Verdell",
-            "LastName": "Childs",
+            "LastName": "Holland",
+            "AccountId": "ParentId",
             "relatedSObjects": []
           }
         ],
-        "parentFieldName": {}
+        "parentFieldName": {
+          "AccountId": "Account"
+        }
       }
     ]
   },
   {
-    "Name": "Simmons Holdings-Inez",
+    "Name": "Contreras Group-Donita",
     "relatedSObjects": [
       {
         "sObject": "Contact",
         "records": [
           {
-            "FirstName": "Keshaun",
-            "LastName": "Sanchez",
+            "LastName": "Myers",
+            "AccountId": "ParentId",
             "relatedSObjects": []
           }
         ],
-        "parentFieldName": {}
+        "parentFieldName": {
+          "AccountId": "Account"
+        }
       }
     ]
   }
