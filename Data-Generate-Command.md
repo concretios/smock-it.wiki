@@ -34,7 +34,6 @@ The generate command in the **smock-it Salesforce plugin** automates the generat
 ```bash
 sf smockit data generate -t <yourTemplate.json> -a <orgAliasorusername> 
 ```
-> Note: Parameters in square brackets [ ] are optional.
 
 
 This command generates test data based on the specified template and inserts or outputs it using the connected Salesforce org alias.
@@ -57,67 +56,97 @@ This command generates test data based on the specified template and inserts or 
 ## Example : 
 
 
-Let's take an example where you have the `contact.json` template. This template defines the configurations for generating test data for the Contact object in Salesforce. Using the sf smockit data generate command, you can generate and insert test data based on the template’s specifications, including fields, record count, and any exclusions or predefined values.
+Let's take an example where you have the **account.json** template. This template defines the configuration for generating **hierarchical Salesforce test data**, where **Account** acts as the parent object and **Contact** is generated as a related child objects.
 
+The template specifies how many records to create, which fields to include or exclude, and how parent–child relationships should be handled. It also supports generating output in multiple formats, including **Direct Insertion (DI)** and **JSON**.
 
- **Before executing the generate command** - contact.json
+ **Before executing the generate command** - account.json
 
 
 ```json
 {
   "namespaceToExclude": [],
   "outputFormat": [
+    "di",
     "json"
   ],
-  "count": 4,
+  "count": 1,
   "sObjects": [
     {
-      "contact": {
-        "count": 4,
-        "fieldsToExclude": [
-          "fax"
-        ],
+      "Account": {
+        "count": 2,
         "fieldsToConsider": {
-          "firstname": []
+          "Name": []
         },
-        "pickLeftFields": false
+        "fieldsToExclude": [
+          "Website"
+        ],
+        "pickLeftFields": false,
+        "relatedSObjects": [
+          {
+            "Contact": {
+              "count": 1,
+              "fieldsToConsider": {
+                "firstname": []
+              },
+              "fieldsToExclude": [
+                "fax"
+              ],
+              "pickLeftFields": false
+            }
+          }
+        ]
       }
     }
   ]
 }
 
-
 ```
-
-
-To generate test data using the `contact.json` template and connect to a Salesforce org using the alias or username `test-oevhm9jkk3bx@example.com`, run:
 
 
 **Executing data generate command**
+To generate test data using the `account.json` template and connect to a Salesforce org using the alias or username `test-oevhm9jkk3bx@example.com`, run:
 ```bash
-sf smockit data generate -t contact.json -a test-oevhm9jkk3bx@example.com
+sf smockit data generate -t account.json -a test-oevhm9jkk3bx@example.com
 ```
-The generated output will appear in the data_gen/output/ folder in your chosen output formats.
 
 
  **After executing the command**
+The generated output will appear in the data_gen/output/ folder.
+Below is an example of the generated JSON output showing Accounts with related Contacts:
 ```json
 [
   {
-    "FirstName": "Anwar",
-    "LastName": "Burton"
+    "Name": "Edwards-Johnson-Laila",
+    "relatedSObjects": [
+      {
+        "sObject": "Contact",
+        "records": [
+          {
+            "FirstName": "Verdell",
+            "LastName": "Childs",
+            "relatedSObjects": []
+          }
+        ],
+        "parentFieldName": {}
+      }
+    ]
   },
   {
-    "FirstName": "Donaciano",
-    "LastName": "Dean"
-  },
-  {
-    "FirstName": "Vennie",
-    "LastName": "Cherry"
-  },
-  {
-    "FirstName": "Casimir",
-    "LastName": "Malone"
+    "Name": "Simmons Holdings-Inez",
+    "relatedSObjects": [
+      {
+        "sObject": "Contact",
+        "records": [
+          {
+            "FirstName": "Keshaun",
+            "LastName": "Sanchez",
+            "relatedSObjects": []
+          }
+        ],
+        "parentFieldName": {}
+      }
+    ]
   }
 ]
 ```
