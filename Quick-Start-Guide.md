@@ -59,22 +59,21 @@ With the v4 release, Smock-it supports default templates for Health Cloud, TaskR
 
 ### Try Out a Default Template
 
-You can generate default templates using either the full flag or the short flag.
+You can generate default templates using the full flag.
 
 ```
 sf smockit template init --default
-sf smockit template init --default / -d
-sf smockit template init --salesprocess / -s
-sf smockit template init --taskray / -t
-sf smockit template init --cpq / -c
-sf smockit template init --healthcloud / -h
+sf smockit template init --salesprocess
+sf smockit template init --taskray
+sf smockit template init --cpq
+sf smockit template init --healthcloud
 ```
 To initialize all default templates at once, use:
 
 ```
-sf smockit template init --all / -a
+sf smockit template init --all
 ```
-These commands will skip the questionnaire and generate a default template directly.
+These commands will skip the questionnaire and generate all default templates directly.
 
 ### Create a Template from Scratch
 
