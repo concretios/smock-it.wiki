@@ -1,4 +1,4 @@
-This command `(sf smockit template remove)` allows users to selectively remove specific configurations from an existing data template. You can remove settings such as record count, namespaces, output format, fields to consider and fields to exclude. However, please note that the record count and language settings cannot be removed globally, and at least one output format must always be specified for the template to function correctly.
+This command `(sf smockit template remove)` allows users to selectively remove specific configurations from an existing data template. You can remove settings such as record count, namespaces, output format, fields to consider, fields to exclude and related sObjects. However, please note that the record count and language settings cannot be removed globally, and at least one output format must always be specified for the template to function correctly.
 
 ## How Does It Work?
 The `template remove` command is used to selectively remove configuration settings, fields, or objects from a data template file.
@@ -19,7 +19,7 @@ The `template remove` command is used to selectively remove configuration settin
 
 **Command Execution Format:**
 ```bash
-sf smockit template remove -t <templateFileName> [-s <sObject>] [-c <recordCount>] [-x <namespaceToExclude>] [-f <outputFormat>] [-e <fieldsToExclude>] [-i <fieldsToConsider>] [-p <pickLeftFields>]
+sf smockit template remove -t <templateFileName> [-s <sObject>] [-c <recordCount>] [-x <namespaceToExclude>] [-f <outputFormat>] [-e <fieldsToExclude>] [-i <fieldsToConsider>] [-p <pickLeftFields>] [-k <relatedSObjects>]
 ```
 > Note: Parameters in square brackets [ ] are optional.
 
@@ -36,13 +36,14 @@ sf smockit template remove -t <templateFileName> [-s <sObject>] [-c <recordCount
 | `namespaceToExclude`| `-x`  | no   | Remove namespaces from the global "namespaceToExclude" list        |
 | `outputFormat`| `-f`  | no   |Remove output formats from the global "outputFormat" list        |
 | `pickLeftFields` | `-p`  | no  | (Not removable; can only be updated, not deleted)                               |
+| `relatedSObjects` | `-k`  | no  | SObjects to remove from the "relatedSObjects" list of the given sObject                                |
 
 
 ## Example :
 
-In this example, we have a template called `lead_creation.json`, from which we want to remove `count` and `fax` from the fields to exclude, and `company` from the fields to consider at the object level.
+In this example, we have a template called `account_creation.json`, from which we want to remove `count` and `fax` from the fields to exclude, `industry` from the fields to consider and `contact` from related sObjects at the object level.
 
-**Before Executing the `remove` command** - lead_creation.json
+**Before Executing the `remove` command** - account_creation.json
 
 ```json
 {
@@ -56,15 +57,22 @@ In this example, we have a template called `lead_creation.json`, from which we w
   "count": 100,
   "sObjects": [
     {
-      "lead": {
+      "account": {
         "count": 10,
         "fieldsToExclude": [
           "fax"
         ],
         "fieldsToConsider": {
-          "company": []
+          "industry": [
+            "Agriculture"
+          ]
         },
-        "pickLeftFields": true
+        "pickLeftFields": true,
+        "relatedSObjects": [
+          {
+             "contact": {}
+          }
+        ]
       }
     }
   ]
@@ -73,7 +81,7 @@ In this example, we have a template called `lead_creation.json`, from which we w
 **Executing remove Command**
 
 ```bash
-sf smockit template remove -t lead_creation.json -s lead -c -e fax -i company
+sf smockit template remove -t account_creation.json -s account -c -e fax -i industry -k contact
 ```
 
 **After executing the remove command:** - lead_creation.json 
@@ -89,10 +97,11 @@ sf smockit template remove -t lead_creation.json -s lead -c -e fax -i company
   "count": 100,
   "sObjects": [
     {
-      "lead": {
+      "account": {
         "fieldsToExclude": [],
         "fieldsToConsider": {},
-        "pickLeftFields": true
+        "pickLeftFields": true,
+        "relatedSObjects": []
       }
     }
   ]
