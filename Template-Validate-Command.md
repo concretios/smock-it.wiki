@@ -38,54 +38,103 @@ sf smockit template validate -t <yourTemplate.json> -a <orgAliasorusername>
 | -- alias or Username | -a  |  Yes   | The Salesforce org alias or username to use for validation.                                |
 
 
-## Example :
-To ensure the `case.json` data generation template is correctly configured, use the sf smockit template validate command. This command checks the provided template to ensure all referenced Salesforce objects and fields exist in the target org, preventing errors during data generation.
+## Example: Negative Validation (Error Detection):
+To demonstrate how Smock-It validates templates and detects configuration issues, the following example uses an **intentionally misconfigured template**. This helps illustrate how Smock-It identifies errors related to **dependent picklists, invalid fields**, and **incorrect object relationships**.
 
 
- **Before executing the validate command** - case.json
+ **Before executing the validate command** - `invalid_account.json`
 
 
 ```json
 {
   "namespaceToExclude": [],
   "outputFormat": [
+    "di",
     "json"
   ],
-  "language": "en",
-  "count": 2000,
+  "count": 1,
   "sObjects": [
     {
-      "Case": {
-        "count": 2000,
-        "pickLeftFields": true
+      "Account": {
+        "count": 1,
+        "fieldsToConsider": {
+          "State__c": [
+            "India"
+          ]
+        },
+        "fieldsToExclude": [
+          "Country__c"
+        ],
+        "pickLeftFields": true,
+        "relatedSObjects": [
+          {
+            "Contact": {
+              "count": 1,
+              "fieldsToConsider": {
+                "InvalidField__c": []
+              },
+              "fieldsToExclude": [],
+              "pickLeftFields": true
+            }
+          },
+          {
+            "Lead": {
+              "count": 1,
+              "fieldsToConsider": {},
+              "fieldsToExclude": [],
+              "pickLeftFields": true
+            }
+          }
+        ]
       }
     }
   ]
 }
 
-
 ```
-
-
-To validate  the sObjects and fields of the case.json template, run:
 
 
 **Executing validate command**
 
 
 ```bash
-sf smockit template validate -t case.json -a test-z1z3nrh9wmws@example.com
+sf smockit template validate -t invalid_account.json -a test-z1z3nrh9wmws@example.com
 ```
 
 
- **After executing the command** 
+ **Validation Output (Negative Scenario)**  
+Smock-It reports the following issues during validation:
 
 
- ![Generated Output](https://i.imgur.com/Pu8RA2C.png )
+```bash
 
 
+CRITICAL LOGIC/STRUCTURAL ERRORS FOUND:
+
+• Account:
+  - Warning: Dependent field 'State__c' requires controller 'Country__c',
+    but 'Country__c' is listed in fieldsToExclude.
+
+Invalid fields found (Typos / Missing Fields):
+• Account -> Contact: InvalidField__c
+
+Invalid relationships found:
+• Invalid relationship: Account -> Lead
+
+Error:
+Validation completed with errors or warnings above.
 
 
+```
+
+
+ **Explanation of Detected Issues** 
+- **Dependent Picklist Validation**: `State__c` is a dependent picklist field that requires the controller field `Country__c`. Since `Country__c` is excluded, Smock-It flags this as a validation warning.
+- **Invalid Field Detection**: The field `InvalidField__c` does not exist on the Contact object, and Smock-It detects it as an invalid field.
+- **Dependent Picklist Validation**: `Lead` is not a valid child relationship of `Account`. Smock-It validates object relationships and reports this as an error.
+
+
+This example demonstrates how the **validate command proactively detects structural and logical issues**, helping prevent runtime failures during data generation.
 
 
 ## 📘 Read More
