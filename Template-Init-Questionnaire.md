@@ -18,7 +18,7 @@ This page makes it easier to:
 ## Template Questionnaire
 
 
-The questions in the data template below act as a blueprint for how Smock-It generates test records. Review these questions to gain a deeper understanding of the various use cases outlined in [Usecase Page](https://github.com/concretios/smock-it/wiki/Data-Generation-Use-Cases).
+The questions in the data template below act as a blueprint for how Smock-It generates test records. Review these questions to gain a deeper understanding of the various use cases outlined in [Usecase Page](https://github.com/concretios/smock-it/wiki/Common-Template-Use-Cases).
 
 
 ### 1️⃣ Provide a template name (e.g. account\_creation): `CreateAccount`
@@ -135,7 +135,7 @@ Only the Name and Email fields will be populated. Other fields will be excluded 
 
 **I\. Custom Values for User-Defined Fields:**
 To specify custom values, use:
-`name: [Mark, John], email: [marketing@concret.io]`
+`name: [Mark, John], email: [smock-it@concret.io]`
 Here, name will have predefined values (Mark, John), and email will have a fixed value (smock-it@concret.io).
 
 
@@ -246,4 +246,4 @@ The 'Add a related (child) SObject' setting allows users to generate hierarchica
 ```
 ---
 ## Smock-It Use Case Documentation
-In addition to the default use cases, which provides a detailed walkthrough of the `init` questionnaire, we have 14 well-documented use cases available in [Usecase Page](https://github.com/concretios/smock-it/wiki/Data-Generation-Use-Cases).
+In addition to the default use cases, which provides a detailed walkthrough of the `init` questionnaire, we have 14 well-documented use cases available in [Usecase Page](https://github.com/concretios/smock-it/wiki/Common-Template-Use-Cases).
