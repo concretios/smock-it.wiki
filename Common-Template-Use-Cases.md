@@ -8,12 +8,13 @@ This page will help you understand how to effectively use Smock-It data template
 
 ✅ Configure data template to generate test data for Salesforce.    
 ✅ Include or exclude specific fields for specific object(s) using fieldsToConsider and fieldsToExclude.  
-✅ Include or Exclude left fields using pickLeftFields. (Fields not defined in fieldsToConsider or fieldsToExclude)    
+✅ Include or Exclude left fields using pickLeftFields. (Fields not defined in fieldsToConsider or fieldsToExclude)  
 ✅ Set the number of records, use predefined field values.                        
 ✅ Define output formats like CSV, JSON, or direct insert (DI) into Salesforce.  
-✅ Auto-fill reference fields and maintain parent-child relationships (e.g., Account → Contact) upto 2-level  
+✅ Auto-fill reference fields and maintain child-parent relationships (e.g., Contact → Account) upto 2-level.  
 ✅ Generate data for `static dependent picklist values` using the fieldsToConsider property.                 
-✅ Upload same data to multiple Salesforce orgs.
+✅ Upload same data to multiple Salesforce orgs.  
+✅ Generate hierarchical parent-to-child data using the relatedSObjects key (e.g., Account → Contact → Opportunity).
 
 
 ***
@@ -54,7 +55,7 @@ This page will help you understand how to effectively use Smock-It data template
 | Template Name                                  | `createAccounts`                  |
 | Exclude namespace(s)                           | -                                |
 | Output Format \[csv, di, json\]                | `csv, json`                             |
-| Test Data Count                                | `10`                             |
+| Default record count                                | `10`                             |
 | List Objects (API names)                       | `account`                        |
 | Customize settings per sObject? (Y/n)          | `n`                              |
 | Validate sObjects and fields from your org? (Y/n)   | `n`                              |
@@ -91,7 +92,7 @@ This page will help you understand how to effectively use Smock-It data template
 | Template Name                                  | `insertAccounts`            |
 | Exclude namespace(s)                           | -                                |
 | Output Format \[csv, di, json\]                | `di`                             |
-| Test Data Count                                | `10`                             |
+| Default record count                                | `10`                             |
 | List Objects (API names)                       | `account`                        |
 | Customize settings per sObject? (Y/n)          | `n`                              |
 | Validate sObjects and fields from your org? (Y/n)   | `n`                              |
@@ -178,7 +179,7 @@ This page will help you understand how to effectively use Smock-It data template
 | [account - fieldsToConsider] List fields to include                                    | -                            |
 | [account - pickLeftFields] Generate for remaining fields?                              | `true`                           |
 | Override the global settings for another object (API name)? (Y/n)                             | `Y`                        |
-| Override the global settings for Object                            | `contact`                       |
+| Override the global settings for Object                                           | `contact`                       |
 | [contact - count] Set number of records                                                   | `20`                             |
 | [contact - fieldsToExclude] List fields to exclude                                        | -                            |
 | [contact - fieldsToConsider] List fields to include                                       | -                            |
@@ -569,7 +570,7 @@ This page will help you understand how to effectively use Smock-It data template
 | Customize settings for individual sObjects? (Y/n)                                           | `Y`                                  |
 | \[contact - count\] Set number of records                                              | `-`                                |
 | \[contact - fieldsToExclude\] List fields to exclude                                   | `-`                                |
-| \[contact - fieldsToConsider\] List fields to include                                  | `dp-country: [India], dp-State: [Rajasthan], dp-City: [Jaipur]`                           |
+| \[contact - fieldsToConsider\] List fields to include                                  | `country: [India], State: [Rajasthan], City: [Jaipur]`                           |
 | \[contact - pickLeftFields\] Generate for remaining fields?                 | `true`                              |
 | Override global settings for another object? (Y/n)                                              | `n`                                  |
 | Validate added sObjects and fields from your org? (Y/n)                                          | `n`                                  |
@@ -589,13 +590,13 @@ This page will help you understand how to effectively use Smock-It data template
     {
       "contact": {
        "fieldsToConsider": {
-          "dp-country": [
+          "country": [
             "India"
           ],
-          "dp-state": [
+          "state": [
             "Rajasthan"
           ],
-           "dp-city": [
+           "city": [
             "Jaipur"
           ]
         },
@@ -606,9 +607,9 @@ This page will help you understand how to effectively use Smock-It data template
 }
 ```
 > Important ⚠️  
-> 1. Always prefix dependent picklist field names with `dp-`.
-> 2. Ensure all dependent fields are listed in the correct hierarchical order.
-> 3. Each dependent picklist field must have only one value in its value array.
+> 1. Controller fields must not be excluded when dependent fields are used.
+> 2. Dependent fields require controller fields when pickLeftFields = false.
+> 3. Maintain logical field hierarchy when defining dependent picklists.
 
 
 ***
@@ -765,6 +766,72 @@ Generate 5 Opportunity records with data populated for all fields.
 2. Additional non-required fields present in the target org are ignored during processing.
 3. Omission of required fields in the JSON or CSV will lead to insertion failure.
 4. Data must be generated using the template command in CSV or JSON format and placed in the data_gen/output directory.
+
+***
+
+
+#### 1️⃣5️⃣ Generate 10 account having 1 contact on each account.
+
+2. Answer the interactive questionnaire as shown below:
+
+
+| Questionnaire                                                                                 | Input                                |
+|----------------------------------------------------------------------------------------|--------------------------------------|
+| Enter a template name                                                                          | `accounts_with_contact`        |
+| Namespace(s) to exclude                                                                | `-`      |
+| Select output format                                                                        | `DI, JSON, CSV`      |
+| Default record count                                                                         | `1`      |
+| Enter Objects (API names) to Generate                                                                         | `Account`      |
+| Customize settings per SObjects? (Y/n)                                                                         | `y`      |
+| Select SObject to customize                                                                         | `account`      |
+| [account - Count] Set number of records                                                                         | `10`      |
+| [account - fieldsToExclude] Enter fields to exclude                                                                         | `-`      |
+| [account - fieldsToConsider] Enter fields to include                                                                         | `-`      |
+| [account - pickLeftFields] Generate data for remaining fields                                                                         | `true`      |
+| [account] Add a related (child) SObject? (Y/n)                                                                         | `y`      |
+| [account -> Child] Enter child SObject API name                                                                         | `Contact`      |
+| [Contact - Count] Set number of records                                                                         | `1`      |
+| [Contact - fieldsToExclude] Enter fields to exclude                                                                         | `-`      |
+| [Contact - pickLeftFields] Generate data for remaining fields                                                                  | `true`      |
+| [Contact] Add a related (child) SObject? (Y/n)                                                                         | `n`      |
+| [account] Add a related (child) SObject? (Y/n)                                                                         | `n`      |
+| Validate selected SObjects and fields against your Salesforce org? (Y/n)                                                          | `n`     |
+
+
+**Output: Generated Template JSON**
+
+
+```json
+{
+  "namespaceToExclude": [],
+  "outputFormat": [
+    "di",
+    "json",
+    "csv"
+  ],
+  "count": 1,
+  "sObjects": [
+    {
+      "account": {
+        "count": 10,
+        "pickLeftFields": true,
+        "relatedSObjects": [
+          {
+            "Contact": {
+              "count": 1,
+              "pickLeftFields": true
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
+```
+
+
+***
+
 
 
 
